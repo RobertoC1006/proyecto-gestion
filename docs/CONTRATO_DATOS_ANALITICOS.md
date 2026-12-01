@@ -23,6 +23,11 @@ publica una política, no acepta consentimiento ni modifica los datos operativos
 El texto vigente y su aceptación se conservan como funciones separadas.
 
 Pruebas: analytical-dataset.test.cjs comprueba alcance, exclusión de datos,
-permisos insuficientes y ausencia de cobertura. La validación HTTP autenticada y
-la regeneración de OpenAPI deben completarse cuando estén disponibles todas las
-dependencias de la API.
+permisos insuficientes y ausencia de cobertura. integration-dataset-attachments.http.test.cjs
+comprueba el endpoint con PostgreSQL descartable y sesiones canónicas usando
+AuthProvider inyectado: 401/403, ambos permisos efectivos, cuenta desactivada,
+tenant derivado de sesión, límites del día Lima, no-store y ausencia de campos
+privados. DTO de respuesta, OpenAPI y tipos web regenerados el 01/12/2026.
+La interfaz consume el tipo generado. Estas pruebas son aisladas: aceptación
+con cuenta personal y datos compartidos pendiente. P22 no queda cerrado por
+la mera presencia del código ni por las respuestas fixture del navegador.

@@ -1,5 +1,44 @@
 # Coordinación de cambios en la base compartida
 
+## Adjuntos — preparación manual del 1 de diciembre de 2026
+
+Roberto autorizó expresamente revisar, validar y aplicar la migración de adjuntos
+en el cierre. Fuente conservada: Johan `gestion-incidencias@32bd4e7`; integrada
+con su historia en `integracion-cierre-equipo-20261201`.
+Archivo: `apps/api/prisma/migrations/20261127000100_ticket_attachment_limits/migration.sql`.
+SHA256: `d98e0205f6aac67dd087ff3b19b185933dde4115f6d618b0d882b86ace2010dc`.
+Añade CHECK de 5 MiB e índice institución/curso/sección; no reescribe SQL histórico.
+
+Preflight real 20:59:39 UTC: proyecto `npjibnlxepiwfermtcmo`, esquema `campusitsm`,
+rol `campusitsm_migrator`, TLS activo. Dieciocho entradas finalizadas/checksums
+exactos; solo esta migración pendiente. Cero adjuntos existentes, cero fuera de
+límite, CHECK/índice ausentes. La base contiene diez tickets (cuatro demo), una
+resolución elegible, cero constancias y cero versiones/aceptaciones de política.
+Estos conteos no describen la base local de Jasmine.
+
+Validación: diecinueve migraciones y 162 pruebas API previas aprobadas en
+PostgreSQL descartable; ocho comprobaciones focalizadas adicionales P22/HTTP
+aprobadas, con AuthProvider y Storage inyectados. Respaldo privado previo
+`.local/backups/shared-2026-12-01T20-59-35-505Z` restaurado y verificado en
+PostgreSQL temporal sin puertos, sin restaurar en Supabase. Aplicación/resultados
+se registran a continuación. Ejecutor: agente de Roberto, mediante el comando
+Prisma/manual documentado y credencial migradora separada.
+
+Resultado: comando `docker compose --env-file .local/supabase/migrate.env --profile tools run --rm -T --no-deps migrate`
+aprobado; solo esta pendiente aplicada. Finalización 2026-12-01T21:01:19.663Z
+(16:01 Lima). Verificación posterior con migrador y API: diecinueve entradas
+finalizadas/checksums exactos, cero pendientes, CHECK e índice presentes,
+conteos anteriores conservados e historial protegido frente a escrituras de API.
+Sin reset, db push, seed remoto ni cambios de roles/contraseñas/datos existentes.
+Aviso para el equipo registrado aquí; no se enviaron mensajes externos.
+
+Storage: panel de propietario y SELECT de solo lectura confirmaron el bucket
+preexistente campusitsm-evidencias, public=false, file_size_limit=5242880,
+allowed_mime_types=[image/png,image/jpeg,application/pdf]; cero políticas en
+storage.objects/storage.buckets. No se creó/modificó bucket ni política y no se
+habilitó secreto. Pruebas de bytes reales y de acceso directo pendientes de
+credencial servidor y sesión de titular. El conector sigue sin autorización.
+
 ## Verificación del cierre de integración — 27 de noviembre de 2026
 
 La integración de Johan `5833298` y la corrección del adaptador Groq a v5 no

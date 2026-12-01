@@ -1,5 +1,22 @@
 # Evidencias de incidencias — contrato de implementación
 
+## Estado actualizado — 01/12/2026
+
+El cierre autorizado por Roberto retoma el flujo antes pospuesto. Implementación
+de Johan 32bd4e7 integrada con historia en el candidato; v6 intacto. Migración de
+máximo 5 MiB/índice académico aplicada manualmente y diecinueve checksums reales
+verificados. Bucket **preexistente** inspeccionado: privado, 5242880 bytes,
+MIME PNG/JPEG/PDF y cero políticas de objects/buckets. No se cambió Storage.
+
+Código, validación de formatos, PostgreSQL/concurrencia, reintentos e integridad
+probados con Storage inyectado; controles HTTP de sesión/CSRF/Origin/titular
+también pasan. No acreditan almacenamiento remoto. Falta credencial exclusivamente
+servidor, prueba de bytes reales, rechazo de clientes directos y comprobación
+entre instalaciones. No declarar el flujo aceptado por encontrar las rutas.
+Ver OPERACION_SUPABASE y entrega de Roberto del 01/12 para continuar sin repetir
+la migración ni modificar datos preexistentes. Las afirmaciones de futuro y
+postergación que siguen son el contrato histórico del primer avance.
+
 **Prioridad actualizada el 11 de noviembre:** Roberto pospone este flujo para
 después del primer avance. No habilitar Storage ni esperar archivos para avanzar
 registro/consulta de tickets. Ver [PRIMER_AVANCE.md](PRIMER_AVANCE.md).

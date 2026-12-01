@@ -1,4 +1,36 @@
-# Estado del equipo — integración en preparación, 1 de diciembre de 2026
+# Estado del equipo — candidato validado en aislamiento, 1 de diciembre de 2026
+
+## Reanudación actual con Docker/red operativos
+
+Integración Git real en `integracion-cierre-equipo-20261201`, con Johan 32bd4e7 y
+Jasmine c4c8fde como ancestros. V6 conservado idéntico. API/web compilan, OpenAPI
+y tipos P22 completos, 168 pruebas API con PostgreSQL descartable, 68 Playwright
+con Nginx y fixtures y cinco Python aprobadas. Estas pruebas no sustituyen login
+y aceptación de usuarios con Supabase. Ver entrega de Roberto del 01/12.
+
+Migración de adjuntos aplicada por el procedimiento Prisma/manual, rol migrador
+separado y TLS; diecinueve checksums reales exactos. Respaldo previo recuperado
+en aislamiento, datos/sesiones/volúmenes conservados. Única instalación habitual
+reconstruida con candidato y saludable en localhost:8080; HTML/módulos compilados
+correspondientes verificados. Main sigue be57841, pendiente de aceptación real.
+
+Bucket preexistente inspeccionado desde panel autorizado: privado, 5242880 bytes,
+PNG/JPEG/PDF y cero políticas públicas o generales en objects/buckets. No se
+modificó. El secreto de Storage aún no está configurado y el conector Supabase
+sigue sin permiso; faltan bytes reales, acceso ajeno y disponibilidad entre
+computadoras. GROQ_API_KEY ausente aquí; no se repitió la evaluación externa v6.
+
+P22: implementación y permisos HTTP comprobados, aceptación personal pendiente.
+CU01/CU02/P15/P20–P23: recorridos reales pendientes de login personal/titular
+autorizado y datos elegibles. Diez tickets compartidos (cuatro demo), una
+resolución elegible, cero constancias y cero ConsentVersion/ConsentAcceptance al
+verificar; no atribuir a Supabase los cero tickets locales de Jasmine.
+
+Política propuesta permanece BORRADOR. Roberto indicó responsable/contacto/canal
+y 24 horas para tickets, adjuntos, auditoría y constancias; revisar operación del
+plazo, respaldos y QR antes de publicar. No se insertó versión ni aceptación.
+
+## Antecedente del chat anterior
 
 Roberto autorizó completar, validar e integrar las entregas en main, conservando
 el clasificador v6 de Johan. Candidato: Johan 32bd4e7 y Jasmine c4c8fde sobre

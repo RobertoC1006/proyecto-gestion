@@ -9,11 +9,12 @@ import {
   Req,
   UseGuards,
 } from "@nestjs/common";
-import { ApiCookieAuth, ApiTags } from "@nestjs/swagger";
+import { ApiCookieAuth, ApiOkResponse, ApiTags } from "@nestjs/swagger";
 import { CampusSessionGuard, RequirePermissions } from "../auth/auth.guard";
 import { AuthRequest } from "../auth/auth.service";
 import { DemandService } from "./demand.service";
 import { DemandJobs } from "./demand.jobs";
+import { AnalyticalDatasetDto } from "./analytical-dataset.dto";
 @ApiTags("Demanda y evaluación")
 @ApiCookieAuth("campus_session")
 @UseGuards(CampusSessionGuard)
@@ -32,6 +33,7 @@ export class DemandController {
   @Get("dataset")
   @RequirePermissions("reports:read:institution", "audit:read:institution")
   @Header("Cache-Control", "no-store")
+  @ApiOkResponse({ type: AnalyticalDatasetDto, description: "Conteos operativos de la institución de la sesión, sin identificadores directos." })
   dataset(@Req() r: AuthRequest) {
     return this.demand.analyticalDataset(r.campusPrincipal!);
   }

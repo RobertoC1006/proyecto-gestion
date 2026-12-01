@@ -17,7 +17,7 @@ type AuditPage = { items: AuditItem[]; total: number; page: number; pageSize: nu
 const formatDate = (value: string) => new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value))
 const errorText = (error: unknown) => error instanceof Error ? error.message : 'No se pudo cargar la información.'
 
-type AnalyticalDataset = { status: 'available' | 'unavailable'; reason: string | null; columns: string[]; rows: { date: string; count: number }[] }
+type AnalyticalDataset = import('../../lib/api/schema').components['schemas']['AnalyticalDatasetDto']
 
 function AnalyticsPanel() {
   const [busy, setBusy] = useState(false)

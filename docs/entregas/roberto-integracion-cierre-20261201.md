@@ -1,7 +1,90 @@
 # Integración del cierre del equipo — 1 de diciembre de 2026
 
-Estado: candidato preparado; validación integral y publicación en main pendientes.
-Roberto autorizó completar los seis puntos e integrar en main. V6 debe conservarse.
+## Reanudación con accesos operativos — 01/12/2026
+
+Estado: candidato integrado y comprobado en aislamiento, instalado en
+localhost:8080; aceptación personal y publicación en main pendientes. La
+autorización de Roberto para publicar tras validar sigue vigente.
+
+### Git y conservación
+
+Rama normal `integracion-cierre-equipo-20261201`. Se conservó el candidato local
+en `648b3af` y se hicieron merges reales de Johan `32bd4e7` (`5028543`) y Jasmine
+`c4c8fde` (`e6d1c8e`); ambos son ancestros comprobados. No se reaplicó el parche,
+sobrescribieron ramas ajenas ni incluyeron outputs/ o archivos privados. El
+adaptador Groq v6 coincide exactamente con la entrega remota de Johan; no se
+repitió su evaluación externa ni se atribuyen métricas nuevas al proveedor.
+
+### Implementación y pruebas
+
+- npm ci API/web desde sus lockfiles, Prisma generado, API/web compilados.
+  Se resolvió la ausencia de sharp; queda la advertencia de chunk web >500 kB.
+- P22 revisado: guard y servicio exigen ambos permisos efectivos/cuenta activa;
+  institución de la sesión, conteos Lima, exclusión de demo y del día incompleto,
+  lista cerrada de campos y no-store. DTO de respuesta añadido a OpenAPI; JSON
+  y tipos web regenerados, interfaz consume el tipo generado.
+- 168 pruebas API aprobadas con las 19 migraciones sobre PostgreSQL descartable,
+  cero fallos/omisiones. Incluyen CU01 → resolución → CU02 → verificación
+  original/alterado → auditoría/reportes, concurrencia de adjuntos y pruebas HTTP
+  nuevas de P22/adjuntos con sesiones canónicas y proveedores inyectados.
+- 68 pruebas Playwright aprobadas contra la instalación con Nginx real; sus
+  identidades/respuestas fixture no acreditan aceptación con Supabase Auth.
+  Las 17 focalizadas previas también pasaron sobre dist con el runner temporal.
+- Cinco pruebas Python aprobadas; datos sintéticos de prueba, sin nueva medición
+  de eficacia operacional. npm audit --omit=dev sin avisos en API y web.
+- git diff --check aprobado. Los intentos iniciales del nuevo test HTTP fallaron
+  por fixtures que excedían longitud del código y omitían permisos protegidos;
+  se corrigieron las fixtures, sin relajar restricciones, y la suite final pasó.
+
+### Base compartida y almacenamiento
+
+Migración `20261127000100_ticket_attachment_limits` aplicada manualmente con
+campusitsm_migrator y TLS a las 21:01:19.663 UTC (16:01 Lima). Diecinueve
+migraciones finalizadas/checksums exactos, cero pendientes; CHECK 5242880 e índice
+académico comprobados con migrador y API. Datos conservados: diez tickets,
+cuatro demo, una resolución elegible; cero adjuntos, constancias y versiones/
+aceptaciones de política. Registro/checksum en REGISTRO_CAMBIOS_BD.
+Respaldo privado previo restaurado/verificado únicamente en PostgreSQL temporal.
+
+El conector Supabase sigue sin autorización del proyecto. El panel de propietario
+sí conserva sesión autorizada: se inspeccionó el bucket **existente**, sin crearlo
+ni modificarlo. Consulta SELECT de solo lectura y pantalla de políticas confirman
+`public=false`, `file_size_limit=5242880`, MIME PNG/JPEG/PDF y cero políticas en
+storage.objects/storage.buckets. Consulta privada del panel:
+`47bc9270-7616-4aab-bbeb-37a4552e3c08`. No se ejecutó DDL por el editor.
+
+SUPABASE_STORAGE_SECRET_KEY no está configurada en la instalación: faltan prueba
+de bytes reales, reintento/descarga/integridad/acceso ajeno sobre Storage y
+comprobación entre computadoras. No se extrajeron credenciales del navegador ni
+se cambió el alcance del conector. GROQ_API_KEY también está ausente; la evidencia
+externa v6 de Johan se conserva como histórica, con sus límites originales.
+
+### Instalación y aceptación pendiente
+
+Única instalación campusitsm reconstruida desde el candidato; web/api/predictions
+saludables, puerto 127.0.0.1:8080, salud API/database/Python correcta. La respuesta
+HTML coincide con dist/index.html; SHA256 de los módulos servidos P22 y Groq
+coinciden con los compilados locales. Swagger en vivo incluye el DTO P22 y su
+endpoint rechaza anónimos con 401. Sesiones cifradas/configuración y volúmenes
+conservados; no se inició otra aplicación de revisión ni PostgreSQL persistente.
+
+Pestaña del navegador preparada en /login. Hace falta login personal de Roberto
+y de un titular autorizado con ticket elegible para CU01/CU02 y validación
+autenticada de P15/P20–P23. No se cambian roles/contraseñas para facilitarla. La
+base tiene cero ConsentVersion: no se publica ni acepta una política por los
+usuarios para desbloquear el recorrido. P22 está implementado/probado en
+aislamiento, pero su aceptación real sigue pendiente.
+
+Política: **borrador** actualizado con decisiones textuales de Roberto (responsable
+Roberto, contacto/canal rocsrrisi@gmaiil.com y 24 horas para tickets, adjuntos,
+auditoría/constancias). Falta cerrar operación del plazo, respaldos y QR y revisar
+el texto antes de publicarlo. No hay purga automática ni aprobación legal.
+
+Main permanece en be57841; no publicar como cierre aceptado mientras falten las
+pruebas personales y el Storage real. Continuar aquí con la autorización existente,
+sin repetir builds/tests ya aprobados salvo nuevos cambios o fallos.
+
+## Antecedente: preparación del chat anterior
 
 ## Fuentes
 
@@ -41,7 +124,7 @@ ni se aceptó nada por los titulares. No se sustituyen esas decisiones con mocks
 - git diff --check sin errores. Git de solo lectura disponible; fetch no puede
   escribir .git/FETCH_HEAD. No se cambió el índice local ni HEAD.
 
-## Bloqueos actuales y continuación
+## Bloqueos del chat anterior y continuación histórica
 
 La publicación del candidato por el conector GitHub también está bloqueada:
 create_tree devuelve HTTP 403 Resource not accessible by integration. No se

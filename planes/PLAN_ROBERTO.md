@@ -7,6 +7,16 @@ pantallas_asignadas: [P01, P13, P14, P16, P17, P18, P19, P24]
 
 # Plan de implementación de CampusITSM para Roberto
 
+## Reanudación autorizada — cierre de integración, 01/12/2026
+
+El encargo vigente es completar y validar el cierre del equipo, conservando v6,
+con publicación en main ya autorizada tras validación. Leer primero
+[entrega actual](../docs/entregas/roberto-integracion-cierre-20261201.md) y
+ESTADO_EQUIPO: candidato integrado/instalado, diecinueve migraciones aplicadas,
+168 pruebas API aisladas, 68 navegador con fixtures y cinco Python aprobadas.
+Faltan credencial de Storage/pruebas de bytes y aceptación personal CU01/CU02,
+P15/P20–P23. Main sigue pendiente. No reiniciar etapas ni repetir traslados.
+
 ## Encargo del 12 de noviembre — flujo del caso práctico
 
 Roberto autorizó la rama `flujo-caso-practico` y el recorrido completo de

@@ -14,6 +14,7 @@ import {
   reason,
 } from "../academic/academic.validation";
 import { addDays, Day, DemandResult, limaDay, Source } from "./demand.types";
+import { AnalyticalDatasetDto } from "./analytical-dataset.dto";
 const json = (x: unknown): Prisma.InputJsonValue =>
   JSON.parse(JSON.stringify(x));
 export function demandSource(raw: unknown): Source {
@@ -186,7 +187,7 @@ export class DemandService {
           : (latest?.status ?? "not_generated")),
     };
   }
-  async analyticalDataset(actor: CampusPrincipal) {
+  async analyticalDataset(actor: CampusPrincipal): Promise<AnalyticalDatasetDto> {
     this.read(actor);
     requirePermission(actor, "audit:read:institution");
     const origin = limaDay();

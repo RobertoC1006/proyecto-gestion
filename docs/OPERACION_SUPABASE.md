@@ -1,5 +1,46 @@
 # Operación de CampusITSM con la base compartida
 
+## Actualización del candidato — 01/12/2026
+
+La instalación habitual sirve el candidato `integracion-cierre-equipo-20261201`
+en localhost:8080, con diecinueve migraciones verificadas. Adjuntos ya tiene su
+CHECK 5 MiB e índice académico aplicados manualmente; no repetir ni editar SQL.
+API/web/predictions saludables y volúmenes/sesiones conservados. Main todavía
+espera aceptación personal; ver entrega de Roberto del 01/12 y ESTADO_EQUIPO.
+
+El bucket existente campusitsm-evidencias se inspeccionó desde el panel autorizado:
+privado, máximo 5242880 bytes, PNG/JPEG/PDF y ninguna política en objects/buckets.
+SUPABASE_STORAGE_SECRET_KEY sigue ausente. Para completar su habilitación:
+
+1. El propietario configura la credencial de servidor del mismo proyecto por
+   medio privado, únicamente como SUPABASE_STORAGE_SECRET_KEY en el .env local
+   ignorado por Git. No pegarla en chats, frontend, logs o documentación, ni
+   reutilizar la clave de Auth o la del migrador. No ampliar accesos del cliente.
+2. Reconstruir solo la instalación habitual con `docker compose up --build -d --wait`.
+   La migración ya está aplicada. El estado de adjuntos refleja configuración,
+   no garantiza conectividad de Storage: comprobar bytes y permisos por separado.
+3. Iniciar sesión personalmente como titular autorizado. Crear/reutilizar el
+   ticket autorizado, subir PNG/JPG/PDF, repetir el mismo PUT y comprobar mismo
+   adjunto sin otro ticket; descargar y comparar SHA256, rechazar contenido
+   distinto, acceso ajeno y objeto alterado/ausente. No modificar evidencia real
+   para la prueba: los fallos de integridad se ejercitan con almacenamiento aislado.
+4. Probar acceso directo a una clave de objeto de prueba existente con clientes
+   sin autorización, y titular desde otra instalación cuando esté disponible.
+   Mantener los objetos enlazados y registrar los resultados sin claves/PII.
+
+P22 se encuentra en Administración → Privacidad → Datos analíticos. Requiere
+reports:read:institution y audit:read:institution vigentes. El JSON contiene
+observaciones operativas completas hasta ayer en Lima; no publicar la descarga.
+Sin cobertura declarada informa unavailable. P15 mantiene separados el reporte
+filtrado y el pronóstico institucional; los filtros de categoría/estado no
+generan una predicción por categoría.
+
+La política de 24 horas sigue en borrador: no hay eliminación programada ni
+ConsentVersion publicada. No usar scripts de limpieza o reconciliación para
+aplicar ese plazo a tickets/constancias. La reconciliación de adjuntos es otro
+procedimiento, para objetos huérfanos de intentos fallidos, y no borra evidencia
+enlazada. No aceptar consentimiento en nombre de usuarios.
+
 ## Ampliación de operación — 25/11/2026
 
 Demanda y avisos usan las mismas credenciales/instalación, con 18 migraciones

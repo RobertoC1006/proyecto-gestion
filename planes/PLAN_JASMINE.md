@@ -7,6 +7,15 @@ pantallas_asignadas: [P09, P10, P11, P12, P15, P20, P21, P22, P23]
 
 # Plan de implementación de CampusITSM para Jasmine
 
+## Candidato de integración coordinado por Roberto — 01/12/2026
+
+Su entrega c4c8fde está incorporada con historia en el candidato del cierre.
+P15 reutiliza el pronóstico institucional y conserva los filtros operativos;
+P22 prepara conteos con ambos permisos. Validación aislada aprobada; aceptación
+personal CU02/P20–P23 y revisión/publicación de política pendientes. Consultar
+ESTADO_EQUIPO y entrega de Roberto del 01/12: no atribuir a Supabase los cero
+tickets locales ni presentar las pruebas fixture como aceptación real.
+
 ## Coordinación del 12 de noviembre — flujo del caso práctico
 
 Roberto encargó en `flujo-caso-practico` el recorrido académico y de atención,

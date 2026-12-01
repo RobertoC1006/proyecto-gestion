@@ -3061,7 +3061,14 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "Conteos operativos de la institución de la sesión, sin identificadores directos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticalDatasetDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -5319,6 +5326,99 @@
           "forecastStatus",
           "forecastMessage",
           "filters"
+        ]
+      },
+      "AnalyticalDayDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "count": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "date",
+          "count"
+        ]
+      },
+      "AnalyticalDatasetDto": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "operational"
+            ]
+          },
+          "timezone": {
+            "type": "string",
+            "enum": [
+              "America/Lima"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "tickets/day"
+            ]
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "observedFrom": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "through": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "date",
+                "count"
+              ]
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticalDayDto"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "timezone",
+          "unit",
+          "generatedAt",
+          "status",
+          "reason",
+          "observedFrom",
+          "through",
+          "columns",
+          "rows"
         ]
       }
     }

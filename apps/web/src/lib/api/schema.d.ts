@@ -1646,6 +1646,30 @@ export interface components {
             forecastMessage: string;
             filters: components["schemas"]["ReportFiltersDto"];
         };
+        AnalyticalDayDto: {
+            /** Format: date */
+            date: string;
+            count: number;
+        };
+        AnalyticalDatasetDto: {
+            /** @enum {string} */
+            source: "operational";
+            /** @enum {string} */
+            timezone: "America/Lima";
+            /** @enum {string} */
+            unit: "tickets/day";
+            /** Format: date-time */
+            generatedAt: string;
+            /** @enum {string} */
+            status: "available" | "unavailable";
+            reason: string | null;
+            /** Format: date-time */
+            observedFrom: string | null;
+            /** Format: date */
+            through: string | null;
+            columns: ("date" | "count")[];
+            rows: components["schemas"]["AnalyticalDayDto"][];
+        };
     };
     responses: never;
     parameters: never;
@@ -4325,11 +4349,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Conteos operativos de la institución de la sesión, sin identificadores directos. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["AnalyticalDatasetDto"];
+                };
             };
         };
     };

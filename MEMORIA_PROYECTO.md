@@ -1,5 +1,25 @@
 # Memoria de CampusITSM
 
+## Reanudación operativa — 1 de diciembre de 2026
+
+Leer primero `docs/entregas/roberto-integracion-cierre-20261201.md`. Rama normal
+`integracion-cierre-equipo-20261201` conserva los cambios locales y merges reales
+de Johan 32bd4e7/Jasmine c4c8fde. V6 idéntico; no repetir evaluación externa.
+Docker/Git/npm operativos. API/web, OpenAPI/tipos P22, 168 tests API aislados,
+68 navegador con Nginx/fixtures y cinco Python aprobados. Diecinueve migraciones
+reales exactas: adjuntos aplicada manualmente con migrador separado/TLS tras
+preflight y respaldo restaurado en aislamiento. Sin borrar datos ni volúmenes.
+
+Candidato instalado/saludable en localhost:8080, correspondencia comprobada.
+Main todavía be57841: falta login personal y aceptación CU01/CU02/P15/P20–P23.
+Bucket preexistente privado y límites/políticas comprobados desde panel autorizado;
+secreto servidor de Storage ausente. Conector Supabase sigue sin autorización,
+pero la conexión PostgreSQL documentada y panel de propietario sí funcionan.
+Faltan bytes reales/otra cuenta/otra instalación. No presentar mocks como aceptación.
+Política BORRADOR con responsable Roberto, correo/canal exacto rocsrrisi@gmaiil.com,
+24 horas indicadas; falta cerrar operación del plazo y revisión/publicación.
+No hay ConsentVersion ni aceptación remota. No purgar por esta anotación.
+
 ## Reanudación de integración — 1 de diciembre de 2026
 
 Roberto autorizó terminar los pendientes e integrar en main, conservando v6.
