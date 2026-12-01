@@ -187,3 +187,92 @@
   OpenAPI y tipos generados.
 - `npm audit` reportó 3 vulnerabilidades altas en la cadena de dependencias de
   Prisma; no se actualizaron versiones fuera del alcance.
+
+## Evidencia de aceptación CU02 — 1 de diciembre de 2026
+
+Este corte documenta resultados ya obtenidos en la rama `auditoria-constancias`.
+No se repitieron pruebas, no se crearon registros y no se modificaron servicios
+ni bases de datos durante su documentación.
+
+### Frontend — pruebas con mocks
+
+- `apps/web/test/certificates.spec.cjs`: **4 aprobadas, 0 fallidas**.
+- Comando registrado, desde `apps/web`:
+  `npm run test:e2e -- --grep 'QR directo|Formulario cambia|Comprobar bytes|ruta privada'`.
+- Se verificaron la consulta pública desde el código QR, el paso de código
+  inexistente a válido, la respuesta de interfaz para PDF original/alterado y
+  el cierre de la ruta privada a visitantes anónimos.
+- Las respuestas de API y los bytes se simularon en Playwright; esto no acredita
+  una emisión, descarga ni sesión real.
+
+### API — pruebas HTTP aisladas
+
+- `apps/api/test/certificates.http.test.cjs`: **12 aprobadas, 0 fallidas**
+  (suite raíz y 11 subpruebas).
+- La API NestJS y PostgreSQL 17 temporal comprobaron emisión idempotente,
+  descarga privada con PDF y SHA-256, aislamiento de titular/institución,
+  permisos y acceso anónimo, consulta pública mínima, verificación del PDF
+  original y detección de alteración, archivos ausentes/corruptos, emisiones
+  simultáneas y rechazo de tickets no elegibles o códigos inexistentes.
+- El proveedor de autenticación fue sustituido por un fixture. La base de
+  prueba fue temporal, en `tmpfs`, con red interna; el runner no leyó `.env`.
+  Contenedor y red se retiraron al finalizar. No se usó la PostgreSQL local
+  persistente ni Supabase.
+- Nota de alcance: para preparar el esquema de esa prueba, el runner aplicó
+  migraciones al PostgreSQL temporal. No se aplicaron a ninguna base persistente.
+  La reproducción de este runner requiere autorización explícita mientras siga
+  vigente la instrucción de no ejecutar migraciones, incluso temporales.
+
+### Aceptación manual real — pendiente
+
+- La última consulta de solo lectura a la PostgreSQL local persistente encontró
+  **0 tickets, 0 tickets elegibles y 0 constancias**; por tanto, no hay un ticket
+  existente que permita completar CU02 sin crear datos.
+- No se comprobó una sesión real del titular ni un recorrido real de emisión,
+  descarga, consulta pública y verificación del archivo. Los resultados
+  automatizados anteriores no se presentan como aceptación manual.
+- Para completar ese recorrido se necesita un entorno de prueba autorizado con
+  un titular autenticable y un ticket de su institución que tenga `status=resuelto`,
+  `failureConfirmed=true` y `resolvedAt` no nulo, sin constancia previa. La
+  solicitud debe hacerse con la sesión/permisos del titular; después se conserva
+  el PDF original para verificarlo y se compara con una copia alterada.
+- No se crearon usuarios, tickets ni constancias porque no fueron autorizados.
+  Hace falta que el equipo proporcione ese entorno/datos o autorice expresamente
+  su preparación aislada. Para probar el QR desde un teléfono, `APP_ORIGIN` debe
+  ser accesible desde ese dispositivo.
+
+### Estado de Git al documentar
+
+- Rama `auditoria-constancias`, 42 commits adelantada respecto de
+  `origin/auditoria-constancias`; sin commit ni push nuevos.
+- Se conserva staged `apps/web/src/app/login/page.tsx`; permanece sin stage la
+  regresión de `apps/web/test/auth.spec.cjs`. Este corte añade únicamente esta
+  actualización documental y no altera esos cambios.
+
+## Continuación de validación visual — Semana 4, 1 de diciembre de 2026
+
+La suite de navegador con fixtures se ejecutó sobre P09–P12 y P15; P20/P21 se
+cubrieron con sus pruebas enfocadas, y P22/P23 con la prueba de privacidad.
+Los 11 casos UI focalizados terminaron aprobados. Se generaron capturas a
+1440 × 900 y 390 × 844 para las nueve pantallas que enumera
+`planes/PLAN_JASMINE.md`; están localmente en
+`.local/visual-review-week4-20261201`. No contienen una sesión ni datos reales
+del sistema y no son aceptación manual.
+
+Se ajustó el fixture de P09/P10 para que el ticket pase a emitido al completar
+el POST, evitando mostrar a la vez el mismo ticket como elegible y emitido. Se
+corrigió el recorte de la etiqueta “Pronóstico” en el gráfico responsive P15.
+En P23, la tabla móvil ahora es una región con etiqueta accesible y foco de
+teclado para permitir recorrer sus columnas; la página continúa sin
+desbordamiento horizontal.
+
+`npm run build` pasó después de las correcciones; permanece la advertencia de
+tamaño del chunk principal superior a 500 kB. No se repitieron las 12 pruebas
+HTTP aisladas ya documentadas ni las cuatro pruebas frontend históricas de
+CU02. Las pruebas nuevas de interfaz siguen usando mocks/fixtures.
+
+La aceptación manual CU02 sigue bloqueada: el corte previo registró cero
+tickets y constancias en la base persistente y no hay autorización para crear
+datos. Se requiere una cuenta autorizada del titular y un ticket elegible de
+prueba, conservando el PDF emitido para verificar el original y una copia
+alterada. No se accedió a bases de datos, Docker o Supabase en esta validación.

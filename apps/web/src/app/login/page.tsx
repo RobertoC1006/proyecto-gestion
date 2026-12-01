@@ -51,7 +51,8 @@ export default function LoginPage() {
     } finally { setBusy(false) }
   }
   const hasPassword = ['login', 'register', 'reset'].includes(mode)
-  const unavailable = status.isError || status.data?.available === false || (mode === 'reset' && (recovery.isPending || recovery.isError))
+  const unavailable = status.data?.available === false || (mode === 'reset' && (recovery.isPending || recovery.isError))
+  const statusCheckFailed = status.isError && status.data === undefined
   return <main className="auth-page" id="main-content">
     <div className="auth-brand brand"><GraduationCap className="brand__icon" size={43} weight="duotone" aria-hidden="true" /><span><strong>CampusITSM</strong><small>Universidad Privada Tallán</small></span></div>
     <div className="auth-content">
@@ -65,6 +66,7 @@ export default function LoginPage() {
       <Card className="auth-card">
         <div className="auth-card__heading"><span className="auth-section-label">ACCESO A CAMPUSITSM</span><h2>{titles[mode]}</h2><p className="body-muted">{descriptions[mode]}</p></div>
         {unavailable && <Notice tone="amber" role="status">{mode === 'reset' ? 'Necesitas un enlace de recuperación válido abierto en este navegador.' : 'El acceso todavía no está disponible. Contacta con administración.'}<Button variant="ghost" onClick={() => { void status.refetch(); if (mode === 'reset') void recovery.refetch() }}>Comprobar de nuevo</Button></Notice>}
+        {statusCheckFailed && mode !== 'reset' && <Notice tone="amber" role="status">No se pudo comprobar el estado del acceso. Puedes intentar iniciar sesión; si falla, vuelve a comprobarlo.<Button variant="ghost" onClick={() => { void status.refetch() }}>Comprobar de nuevo</Button></Notice>}
         {message && <Notice role="status">{message}</Notice>}
         {error && <Notice tone="amber" role="alert">{error}</Notice>}
         <form className="auth-form" onSubmit={submit} aria-busy={busy}>

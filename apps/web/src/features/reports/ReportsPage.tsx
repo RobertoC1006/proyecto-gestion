@@ -1,10 +1,12 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useMemo, useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { ChartLine, Download, Funnel, Info } from '@phosphor-icons/react'
 import { Button, Card, EmptyState, Field, Notice, PageHeading, Select } from '../../components/ui'
 import { request } from '../../lib/api/http'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import type { DemandData } from '../demand/DemandPage'
+const DemandChart = lazy(() => import('../demand/DemandChart'))
 import { ticketServices } from '../../lib/api/tickets'
 import './reports.css'
 
@@ -56,6 +58,13 @@ export default function ReportsPage() {
     queryKey: ['reports', params.toString()],
     queryFn: () => request<ReportsData>(`reports?${params.toString()}`),
   })
+  const canReadInstitutional = user?.permissions.includes('reports:read:institution') ?? false
+  const demand = useQuery({
+    queryKey: ['demand', 'operational'],
+    queryFn: () => request<DemandData>('demand?source=operational'),
+    enabled: canReadInstitutional,
+    refetchInterval: 5000,
+  })
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -77,6 +86,7 @@ export default function ReportsPage() {
   }
 
   const data = report.data
+  const demandResult = demand.data?.result
   const maxObserved = data ? Math.max(...data.series.map(item => item.observed), 1) : 1
 
   return <section className="reports-page">
@@ -137,6 +147,23 @@ export default function ReportsPage() {
         <strong>Histórico operativo filtrado.</strong> {data.forecastMessage} Fuente: `Tickets operativos`; Incluye tickets de demostración: {data.synthetic ? 'Sí' : 'No'}.
         {user?.permissions.includes('reports:read:institution') && <p><Link className="text-link" to="/demanda">Consultar demanda institucional</Link> · <Link className="text-link" to="/modelos">Evaluación del modelo</Link></p>}
       </Notice>
+      {canReadInstitutional && <Card className="reports-forecast-card">
+        <h2>Pronóstico institucional</h2>
+        <p className="body-muted">Fuente institucional: Tickets operativos (sin tickets de demostración); unidad: tickets/día. No se aplican al pronóstico los filtros de categoría, estado o equipo del histórico. El CSV conserva únicamente la serie operativa filtrada.</p>
+        {demand.isPending && <p role="status">Consultando la demanda institucional…</p>}
+        {demand.error && <Notice tone="amber" role="alert">No se pudo consultar la demanda institucional.</Notice>}
+        {demand.data?.stale && demandResult?.status === 'available' && <Notice tone="amber" role="status">Se muestra el último pronóstico válido; la corrida más reciente requiere actualización.</Notice>}
+        {demand.data && demandResult?.status === 'available' && <>
+          <p className="body-muted">Origen: {demandResult.origin} · Modelo: {demandResult.model ?? 'no disponible'}.</p>
+          <Suspense fallback={<p role="status">Cargando gráfico institucional…</p>}>
+            <DemandChart data={demandResult} />
+          </Suspense>
+        </>}
+        {demand.data && demandResult?.status !== 'available' && <EmptyState
+          title={['queued', 'running'].includes(demand.data.status) ? 'Pronóstico en proceso' : 'Pronóstico institucional no disponible'}
+          description={demandResult?.reason || 'No hay un resultado operativo válido disponible. No se sustituyen datos faltantes por valores estimados.'}
+        />}
+      </Card>}
     </>}
   </section>
 }

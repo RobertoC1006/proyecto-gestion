@@ -67,6 +67,34 @@ No existe un servicio analítico de pronóstico publicado en `main`:
 P15 no crea ni calcula un modelo alternativo. La interfaz y exportación indican
 explícitamente que el pronóstico no está disponible.
 
+## Seguimiento posterior — P15 en `auditoria-constancias`
+
+En esta rama de integración, P15 consulta `GET /api/v1/demand?source=operational`
+para mostrar el pronóstico institucional existente, en vez de calcular uno
+propio. La consulta solo se habilita con `reports:read:institution`; el
+histórico y la exportación CSV conservan sus filtros y alcance actuales. El
+panel distingue la unidad y fuente del pronóstico y aclara que los filtros del
+histórico no se aplican a ese agregado institucional.
+
+Validación de esta modificación local:
+
+- 3/3 pruebas de interfaz P15 aprobadas con API y sesión simuladas: origen
+  operativo y gráfico visible para lector institucional; no se solicita demanda
+  institucional para lector limitado al equipo.
+- 2/2 regresiones existentes de Demanda/Modelos aprobadas con datos sintéticos
+  simulados a 1440 × 950 y 390 × 950; no hubo desbordamiento horizontal. Esto no
+  sustituye la revisión de las nueve pantallas del plan.
+- `npm run build` aprobado, incluido `tsc --noEmit`.
+- No se probaron servicios reales, cuentas, bases de datos ni el contrato HTTP
+  contra una API en ejecución en esta validación.
+- Es un cambio local de `auditoria-constancias`; no equivale a integración en
+  `main` ni a aceptación real de Semana 3/4. Continúan pendientes la revisión
+  visual en los tamaños del plan, la comprobación conjunta con datos reales y
+  las validaciones de privacidad/consentimiento y CU02 que dependen de acceso
+  autorizado.
+- El build conserva la advertencia de chunk principal de 516.57 kB, superior
+  al umbral de 500 kB; no impidió compilar.
+
 ## P21, P22 y P23
 
 - P21 — Completado y publicado en `main`: matriz real por institución/rol,

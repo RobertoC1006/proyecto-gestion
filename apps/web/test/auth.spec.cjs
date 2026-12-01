@@ -6,12 +6,12 @@ const shots = path.resolve(__dirname, '../../../docs/entregas/capturas/identidad
 fs.mkdirSync(shots, { recursive: true });
 const fixtureUser = { id: '00000000-0000-4000-8000-000000000099', institutionId: '00000000-0000-4000-8000-000000000001', email: 'fixture@example.test', displayName: 'Prueba visual', role: 'estudiante', teamId: null, active: true, permissions: ['academic:read:self'] };
 const json = (route, data, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) });
-async function fixture(page) {
+async function fixture(page, { statusUnavailable = false } = {}) {
   const state = { session: null, calls: [] };
   await page.route('**/api/v1/auth/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/auth/')[1];
     state.calls.push({ path, method: route.request().method(), body: route.request().postDataJSON() });
-    if (path === 'status') return json(route, { available: true, registrationEnabled: true, emailLinksRequired: true });
+    if (path === 'status') return json(route, { available: true, registrationEnabled: true, emailLinksRequired: true }, statusUnavailable ? 503 : 200);
     if (path === 'me') return state.session ? json(route, state.session) : json(route, { code: 'SESSION_REQUIRED' }, 401);
     if (path === 'login') {
       if (route.request().postDataJSON().password === 'incorrecta') return json(route, { code: 'INVALID_CREDENTIALS', message: 'Revisa tu correo y contraseña.' }, 401);
@@ -61,6 +61,20 @@ test('P01: errores, sesión del servidor y logout; sin tokens en almacenamiento 
   await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   expect(state.session).toBeNull();
+});
+test('P01: login disponible cuando falla el estado y opción para volver a comprobarlo', async ({ page }) => {
+  const state = await fixture(page, { statusUnavailable: true });
+  await page.goto('/login');
+  await expect(page.getByRole('status')).toContainText('No se pudo comprobar el estado del acceso');
+  const statusCalls = () => state.calls.filter(call => call.path === 'status').length;
+  const callsBeforeRetry = statusCalls();
+  await page.getByRole('button', { name: 'Comprobar de nuevo' }).click();
+  await expect.poll(statusCalls).toBeGreaterThan(callsBeforeRetry);
+  await expect(page.getByRole('button', { name: 'Iniciar sesión', exact: true })).toBeEnabled();
+  await page.getByLabel('Correo electrónico').fill('fixture@example.test');
+  await page.locator('input[autocomplete="current-password"]').fill('Password-test-123');
+  await page.getByRole('button', { name: 'Iniciar sesión', exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
 });
 test('P01: registro propio sin selector de privilegios y recuperación por enlace', async ({ page }) => {
   const state = await fixture(page);
