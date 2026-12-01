@@ -84,6 +84,14 @@ Main permanece en be57841; no publicar como cierre aceptado mientras falten las
 pruebas personales y el Storage real. Continuar aquí con la autorización existente,
 sin repetir builds/tests ya aprobados salvo nuevos cambios o fallos.
 
+Código del candidato publicado y comprobado en
+`origin/integracion-cierre-equipo-20261201@c0ce99554c5705791a61420dc0d13f24cf039dcb`.
+Main remoto sigue `be57841bd1819898b1c7dda235e7d31da997fc0a`. Sin force push;
+ramas del equipo intactas. Cambios de capturas generados por las pruebas se
+guardaron en `.local/cierre-20261201-generated-captures` y se restauraron solo
+esas siete capturas al original; no se reemplazan evidencias históricas reales
+con capturas fixture. outputs/ sigue preexistente, sin añadir ni borrar.
+
 ## Antecedente: preparación del chat anterior
 
 ## Fuentes
