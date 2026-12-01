@@ -1,4 +1,24 @@
-# Estado del equipo — actualización del 27 de noviembre de 2026
+# Estado del equipo — integración en preparación, 1 de diciembre de 2026
+
+Roberto autorizó completar, validar e integrar las entregas en main, conservando
+el clasificador v6 de Johan. Candidato: Johan 32bd4e7 y Jasmine c4c8fde sobre
+main be57841. Se preparó P22 (conjunto agregado privado reutilizando Demanda),
+con dos pruebas de servicio y una de interfaz. No se cambiaron permisos comunes
+ni el adaptador v6. Ver entregas/roberto-integracion-cierre-20261201.md.
+
+Pasaron build web, 17 recorridos UI con API/sesiones simuladas y 12 pruebas
+focalizadas (P22, clasificador y parser PDF). La API no compila completamente
+porque sharp no está instalado y npm devuelve ENOTFOUND. Docker responde acceso
+denegado desde esta sesión; el conector Supabase no tiene permiso del proyecto.
+No se ejecutaron migraciones, cambios de Storage ni aceptación real. La política
+propuesta es un borrador, no se publicó ni se aceptó en nombre de nadie.
+
+Los registros siguientes son históricos o de la rama de Jasmine. Sus referencias
+a cero tickets describen su base local y no comprueban la base compartida.
+Las frases anteriores a la publicación de c4c8fde que dicen sin commit/push
+ya no representan el estado remoto de esa entrega.
+
+## Antecedente: actualización del 27 de noviembre
 
 ## Cierre vigente de implementación e integración de Roberto
 
@@ -12,15 +32,50 @@ checksums reales coincidentes. No se aplicaron migraciones ni se alteraron volú
 | --- | --- | --- |
 | Roberto | Calendario/CSV, contexto/SLA, pronóstico/evaluación, alertas/avisos e integración de la última entrega de Johan completados | Coordinar aceptación conjunta; no falta otro módulo propio por desarrollar. |
 | Johan | Clasificación y CU01 entregados con evaluación y evidencia autenticada v4; correcciones v5 de integración probadas | Reevaluar precisión de v5 con una reserva independiente. No reutilizar 7/11 de urgencia u otros resultados v4 como medición de v5. |
-| Jasmine | Módulos ya integrados sin nuevos commits en sus ramas al revisar el 27/11 | P15 observado/pronosticado con el contrato común, privacidad/consentimiento y aceptación CU02 con PDF propio. |
+| Jasmine | P09–P12, P20–P23 y P15 implementados en las ramas correspondientes; en `auditoria-constancias` se revisaron las nueve pantallas con fixtures en escritorio/móvil y pasaron 11 pruebas UI focalizadas | Aceptación real de consentimiento/auditoría, sesiones/roles y CU02 con un PDF propio; integración y revisión del equipo. |
 
 Reportes indica correctamente que Demanda/Modelos contienen el pronóstico
 institucional y ofrece acceso según permisos. El reporte filtrado mantiene
 forecast=null: no hay una predicción por equipo/categoría/estado inventada.
+En `auditoria-constancias`, P15 ya presenta ese pronóstico institucional con el
+endpoint `demand?source=operational`; únicamente lo consulta con permiso
+institucional. El CSV sigue incluyendo solo el histórico filtrado. En la
+validación del 1 de diciembre se generaron capturas fixture de P09–P12, P15 y
+P20–P23 a 1440 × 900 y 390 × 844; se revisó el render responsive y pasaron 11
+casos UI focalizados. También pasó `npm run build` (con la advertencia conocida
+de chunk mayor a 500 kB). API/sesión/datos permanecieron simulados: no acredita
+integración HTTP real, aceptación de usuarios ni publicación en `main`.
+La aceptación CU02 con PDF propio y la revisión autenticada de privacidad y
+permisos continúan pendientes de un entorno/datos autorizados.
 La clave privada de Groq no está configurada en esta instalación; el proveedor
 real fue probado en la entrega documentada de Johan, no durante esta regresión.
 No se volvió a ejecutar un recorrido autenticado hoy; se conservan las evidencias
 previas con sus versiones. Adjuntos y despliegue público continúan aplazados.
+
+## Validación integrada Jasmine — 1 de diciembre de 2026
+
+Se revisaron las nueve pantallas P09, P10, P11, P12, P15, P20, P21, P22 y P23
+en escritorio (1440 × 900) y móvil (390 × 844), usando respuestas y usuarios
+fixture. Las capturas locales están en
+`.local/visual-review-week4-20261201`; no se presentan como evidencia de datos
+ni sesiones reales. Pasaron 11 pruebas UI focalizadas y el build web. La prueba
+de auditoría móvil se ajustó para llevar su columna a la vista antes de la
+aserción; el caso final pasó.
+
+Se corrigió el recorte de la etiqueta de inicio del pronóstico en el gráfico
+P15. P23 ahora expone su tabla horizontal como región enfocables por teclado,
+con etiqueta accesible; se conservó el control de desbordamiento de página. En
+la fixture P09/P10 la respuesta de listado cambia a emitida después del POST,
+para que la captura refleje el estado coherente del flujo. No se alteraron
+servicios, bases, migraciones ni Supabase.
+
+El estado sigue siendo parcial: los flujos CU02, consentimiento, auditoría y
+permisos no se ejecutaron con cuentas/sesiones reales. Los resultados API
+aislados de CU02 (12/12) y los cuatro casos UI mock previos se conservan según
+`docs/entregas/yasmin-constancias.md`; no se repitieron. Hace falta un titular
+autenticable y un ticket elegible autorizado para la demostración real, además
+de autorización del equipo para validar las migraciones/servicios que aún no
+están disponibles en el entorno de esta rama.
 
 Los apartados fechados el 25/11 que siguen se conservan como antecedentes.
 

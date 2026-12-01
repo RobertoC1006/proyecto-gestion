@@ -186,6 +186,27 @@ export class DemandService {
           : (latest?.status ?? "not_generated")),
     };
   }
+  async analyticalDataset(actor: CampusPrincipal) {
+    this.read(actor);
+    requirePermission(actor, "audit:read:institution");
+    const origin = limaDay();
+    const config = await this.config(actor);
+    const { observed } = await this.observed(actor.institutionId, origin);
+    // Lista cerrada: nunca serializar tickets, perfiles ni eventos completos.
+    const rows = observed.map(point => ({ date: point.date, count: point.count }));
+    return {
+      source: "operational" as const,
+      timezone: "America/Lima",
+      unit: "tickets/day",
+      generatedAt: new Date().toISOString(),
+      status: rows.length ? "available" : "unavailable",
+      reason: rows.length ? null : "Declara la cobertura observada en Demanda; no se inventan días sin datos.",
+      observedFrom: config.observedFrom,
+      through: rows.at(-1)?.date ?? null,
+      columns: ["date", "count"],
+      rows,
+    };
+  }
   async observed(institutionId: string, origin: string) {
     const config = await this.db.demandConfig.findUnique({
       where: { institutionId },

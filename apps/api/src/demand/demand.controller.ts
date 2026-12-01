@@ -10,7 +10,7 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import { ApiCookieAuth, ApiTags } from "@nestjs/swagger";
-import { CampusSessionGuard } from "../auth/auth.guard";
+import { CampusSessionGuard, RequirePermissions } from "../auth/auth.guard";
 import { AuthRequest } from "../auth/auth.service";
 import { DemandService } from "./demand.service";
 import { DemandJobs } from "./demand.jobs";
@@ -28,6 +28,12 @@ export class DemandController {
   }
   @Get("config") config(@Req() r: AuthRequest) {
     return this.demand.config(r.campusPrincipal!);
+  }
+  @Get("dataset")
+  @RequirePermissions("reports:read:institution", "audit:read:institution")
+  @Header("Cache-Control", "no-store")
+  dataset(@Req() r: AuthRequest) {
+    return this.demand.analyticalDataset(r.campusPrincipal!);
   }
   @Patch("config") async save(@Req() r: AuthRequest, @Body() b: unknown) {
     const config = await this.demand.saveConfig(r.campusPrincipal!, b);

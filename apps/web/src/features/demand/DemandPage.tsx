@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Area,
@@ -6,7 +6,6 @@ import {
   ComposedChart,
   Legend,
   Line,
-  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -33,6 +32,7 @@ import {
 import { request } from "../../lib/api/http";
 import { useAuth } from "../auth/AuthContext";
 import "./demand.css";
+const DemandChart = lazy(() => import("./DemandChart"));
 type Metric = {
   mae: number;
   mape: number | null;
@@ -109,68 +109,6 @@ const dateLabel = (v: string) =>
     day: "2-digit",
     month: "short",
   }).format(new Date(v + "T12:00:00-05:00"));
-export function DemandChart({ data }: { data: DemandData }) {
-  const result = data.result;
-  if (!result) return null;
-  const observed = result.observed
-      .slice(-42)
-      .map((p) => ({ date: p.date, observed: p.count })),
-    forecast = result.forecast.map((p) => ({
-      date: p.date,
-      predicted: p.value,
-      band: p.lower === null ? undefined : [p.lower, p.upper],
-    }));
-  return (
-    <div
-      className="demand-chart"
-      role="img"
-      aria-label="Demanda observada y pronóstico en tickets por día"
-    >
-      <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart
-          data={[...observed, ...forecast]}
-          margin={{ top: 20, right: 20, bottom: 8, left: 0 }}
-        >
-          <CartesianGrid strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="date" tickFormatter={dateLabel} minTickGap={42} />
-          <YAxis width={42} />
-          <Tooltip labelFormatter={(v) => dateLabel(String(v))} />
-          <Legend />
-          <ReferenceLine
-            x={result.origin}
-            stroke="#657686"
-            label="Pronóstico"
-          />
-          <Area
-            isAnimationActive={false}
-            dataKey="band"
-            name="Intervalo del modelo (95 %)"
-            fill="#b9edda"
-            stroke="none"
-            connectNulls={false}
-          />
-          <Line
-            isAnimationActive={false}
-            dataKey="observed"
-            name="Observado"
-            stroke="#008b55"
-            dot={false}
-            strokeWidth={2}
-          />
-          <Line
-            isAnimationActive={false}
-            dataKey="predicted"
-            name="Pronóstico"
-            stroke="#0584a8"
-            strokeWidth={2}
-            strokeDasharray="5 4"
-            dot={false}
-          />
-        </ComposedChart>
-      </ResponsiveContainer>
-    </div>
-  );
-}
 export default function DemandPage({
   evaluation = false,
 }: {
@@ -429,7 +367,9 @@ export default function DemandPage({
                 Tickets por día · America/Lima. El rango se muestra solo si lo
                 proporciona el modelo.
               </p>
-              <DemandChart data={data!} />
+              <Suspense fallback={<p role="status">Cargando gráfico de demanda…</p>}>
+                <DemandChart data={result} />
+              </Suspense>
             </Card>
           )}
           <Card>

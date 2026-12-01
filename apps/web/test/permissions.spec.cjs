@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 test.beforeEach(async ({ page }) => require('./notifications-fixture.cjs')(page));
 const path = require('node:path');
 const original = require('./fixtures/role-matrix.json');
-const screenshots = path.resolve(__dirname, '../../../.local/verification/roles-permisos');
+const screenshots = process.env.PERMISSIONS_SCREENSHOTS_DIR || path.resolve(__dirname, '../../../.local/verification/roles-permisos');
 
 async function fixture(page, role = 'administrador') {
   const matrix = structuredClone(original);
@@ -84,7 +84,7 @@ test('Cambios sin guardar: permite cancelar o confirmar salida y cambio de rol',
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Dashboard', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByRole('button', { name: 'Descartar y continuar' }).click();
-  await expect(page).toHaveURL('http://localhost:8080/');
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test('Conflicto: no sobrescribe la edición local y permite recargar antes de guardar', async ({ page }) => {

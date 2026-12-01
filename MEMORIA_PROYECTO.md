@@ -1,5 +1,17 @@
 # Memoria de CampusITSM
 
+## Reanudación de integración — 1 de diciembre de 2026
+
+Roberto autorizó terminar los pendientes e integrar en main, conservando v6.
+Se reunieron las entregas remotas Johan 32bd4e7 y Jasmine c4c8fde y se preparó
+P22 sin identificadores directos reutilizando Demanda. Build web, 17 pruebas UI
+con mocks y 12 pruebas focalizadas aprobadas. El cierre no está completado:
+Docker responde acceso denegado, npm no resuelve el registro para instalar sharp
+y el conector de Supabase no tiene permiso para CampusITSM. No aplicar SQL ni
+atribuir verificaciones remotas a esta sesión. Política propuesta sin publicar.
+Consultar docs/entregas/roberto-integracion-cierre-20261201.md antes de retomar.
+
+
 ## Cierre de integración de Roberto — 27 de noviembre de 2026
 
 Roberto encargó cerrar y subir su parte. Sus módulos ya estaban en main

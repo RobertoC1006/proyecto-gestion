@@ -338,3 +338,28 @@ en `campusitsm-audit-t3:green-20261121a`, con red deshabilitada y el archivo
 montado en solo lectura en `/app/test/audit.lifecycle.test.cjs`, pasó 3/3
 (código 0, sin omitidos). No se reconstruyó la imagen ni se repitió la suite
 completa o los probes EXTRA.
+
+## Revisión visual integrada en `auditoria-constancias` — 1 de diciembre de 2026
+
+Como parte de la validación de Semana 4 se volvieron a revisar P20–P23 en los
+tamaños del plan, junto con P09–P12 y P15. La evidencia es exclusivamente de
+Playwright con identidades y respuestas fixture, no de sesiones reales:
+
+- P20: listado y modal de administración en escritorio y móvil; se mantuvieron
+  las comprobaciones existentes de foco, teclado, errores y acceso.
+- P21: matriz en escritorio y móvil; se comprobó su tabla desplazable y que la
+  página no desborde el viewport.
+- P22/P23: consentimiento explícito, rechazo de auditoría sin permiso, filtros,
+  detalle y exportación con respuestas simuladas; la vista móvil no desborda.
+- 11 pruebas UI focalizadas terminaron aprobadas. En el primer intento, una
+  aserción añadida para la tabla P23 no llevó su encabezado al viewport vertical;
+  se corrigió el propio test y pasó. No se demostró un fallo de la aplicación.
+- El build web pasó; conserva la advertencia conocida del chunk principal mayor
+  a 500 kB. Las capturas locales están en
+  `.local/visual-review-week4-20261201`.
+
+P23 ahora da nombre accesible y foco de teclado a la región desplazable de la
+tabla. La prueba de permiso continúa usando fixture; falta comprobar
+consentimiento y auditoría con una sesión autorizada en el entorno acordado.
+No se ejecutaron migraciones, no se consultó ni modificó una base y no se tocó
+Supabase.
